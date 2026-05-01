@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}校园二手交易平台{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="/">校园二手交易平台</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="/">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="/items">商品列表</a></li>
+                <li class="nav-item"><a class="nav-link" href="/users">用户列表</a></li>
+                <li class="nav-item"><a class="nav-link" href="/orders">订单列表</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">视图</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="/views/sold">已售商品视图</a></li>
+                        <li><a class="dropdown-item" href="/views/unsold">未售商品视图</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <ul class="navbar-nav">
+                {% if current_user %}
+                <li class="nav-item">
+                    <span class="nav-link text-light">
+                        {{ current_user.user_name }}
+                        {% if current_user.role == 'admin' %}<span class="badge bg-danger">管理员</span>{% else %}<span class="badge bg-secondary">用户</span>{% endif %}
+                    </span>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="/logout">退出登录</a></li>
+                {% else %}
+                <li class="nav-item"><a class="nav-link" href="/login">登录</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, msg in messages %}
+    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ msg }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

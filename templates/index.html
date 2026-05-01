@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}首页 - 校园二手交易平台{% endblock %}
+{% block content %}
+
+<h2 class="mb-3">平台数据概览</h2>
+
+<div class="row g-3">
+    <div class="col-md-3">
+        <div class="card text-bg-info">
+            <div class="card-body text-center">
+                <h5 class="card-title">商品总数</h5>
+                <p class="display-6">{{ total_items }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-warning">
+            <div class="card-body text-center">
+                <h5 class="card-title">平均价格</h5>
+                <p class="display-6">¥{{ avg_price }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-success">
+            <div class="card-body text-center">
+                <h5 class="card-title">最多发布</h5>
+                <p class="display-6">{{ top_seller[0] if top_seller else '—' }}</p>
+                <small>{{ top_seller[1] if top_seller else 0 }} 件商品</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header fw-bold">按分类统计商品数量</div>
+            <div class="card-body">
+                <table class="table table-sm">
+                    <thead><tr><th>分类</th><th>数量</th></tr></thead>
+                    <tbody>
+                        {% for cat, cnt in category_stats %}
+                        <tr><td>{{ cat }}</td><td>{{ cnt }}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header fw-bold">快速导航</div>
+            <div class="card-body">
+                <a href="/items" class="btn btn-outline-primary d-block mb-2">查看所有商品 & 执行查询</a>
+                <a href="/users" class="btn btn-outline-primary d-block mb-2">查看用户列表</a>
+                <a href="/orders" class="btn btn-outline-primary d-block mb-2">查看订单 & 购买商品</a>
+                <a href="/views/sold" class="btn btn-outline-secondary d-block mb-2">已售商品视图</a>
+                <a href="/views/unsold" class="btn btn-outline-secondary d-block">未售商品视图</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
