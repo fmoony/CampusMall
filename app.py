@@ -230,5 +230,7 @@ def view_unsold():
 
 # ── Run ───────────────────────────────────────────────────────────────────
 
+application = app  # for WSGI servers (PythonAnywhere, etc.)
+
 if __name__ == '__main__':
     app.run(debug=True)
